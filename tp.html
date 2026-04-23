@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAXY TOP UP STORE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(270deg, #0f172a, #020617, #0f172a);
+    background-size: 600% 600%;
+    animation: bgMove 10s infinite;
+    color: white;
+}
+
+@keyframes bgMove {
+    0% {background-position: 0%;}
+    50% {background-position: 100%;}
+    100% {background-position: 0%;}
+}
+
+.container {
+    max-width: 420px;
+    margin: auto;
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(0,255,255,0.2);
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1;}
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #38bdf8;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+input::placeholder {
+    color: #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #22c55e, #4ade80);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #22c55e;
+}
+
+.list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.card {
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    background: rgba(56,189,248,0.3);
+    transform: scale(1.05);
+}
+
+.selected {
+    border: 2px solid #22c55e;
+    box-shadow: 0 0 10px #22c55e;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 12px;
+    opacity: 0.7;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>⚡ ZAXY TOP UP ⚡</h1>
+
+    <input type="text" id="nama" placeholder="Nama Kamu">
+
+    <select id="game">
+        <option value="">Pilih Game</option>
+        <option>Mobile Legends</option>
+        <option>Free Fire</option>
+        <option>PUBG Mobile</option>
+        <option>Genshin Impact</option>
+        <option>Valorant</option>
+        <option>COD Mobile</option>
+    </select>
+
+    <input type="text" id="idgame" placeholder="ID Game">
+
+    <h3>Pilih Nominal</h3>
+
+    <div class="list" id="listNominal">
+        <div class="card" onclick="pilih(this)">5 DM</div>
+        <div class="card" onclick="pilih(this)">12 DM</div>
+        <div class="card" onclick="pilih(this)">28 DM</div>
+        <div class="card" onclick="pilih(this)">50 DM</div>
+        <div class="card" onclick="pilih(this)">70 DM</div>
+        <div class="card" onclick="pilih(this)">86 DM</div>
+        <div class="card" onclick="pilih(this)">100 DM</div>
+        <div class="card" onclick="pilih(this)">140 DM</div>
+        <div class="card" onclick="pilih(this)">172 DM</div>
+        <div class="card" onclick="pilih(this)">200 DM</div>
+        <div class="card" onclick="pilih(this)">250 DM</div>
+        <div class="card" onclick="pilih(this)">300 DM</div>
+        <div class="card" onclick="pilih(this)">500 DM</div>
+        <div class="card" onclick="pilih(this)">1000 DM</div>
+    </div>
+
+    <br>
+
+    <button onclick="kirimWA()">🚀 ORDER SEKARANG</button>
+
+    <div class="footer">
+        Zaxy Store • Fast & Trusted ⚡
+    </div>
+</div>
+
+<script>
+let nominalDipilih = "";
+
+function pilih(el) {
+    document.querySelectorAll('.card').forEach(e => e.classList.remove('selected'));
+    el.classList.add('selected');
+    nominalDipilih = el.innerText;
+}
+
+function kirimWA() {
+    let nama = document.getElementById("nama").value;
+    let game = document.getElementById("game").value;
+    let idgame = document.getElementById("idgame").value;
+
+    if(nama === "" || game === "" || idgame === "" || nominalDipilih === "") {
+        alert("Isi semua data dulu!");
+        return;
+    }
+
+    let pesan = `🔥 *ORDER TOP UP* 🔥%0A
+Nama: ${nama}%0A
+Game: ${game}%0A
+ID Game: ${idgame}%0A
+Nominal: ${nominalDipilih}`;
+
+    let url = `https://wa.me/6283143630428?text=${pesan}`;
+    window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
